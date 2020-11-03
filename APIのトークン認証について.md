@@ -196,3 +196,9 @@ parameter:
 実行後は前のアクセストークンは使えなくなり、レスポンスの新しいトークンでアクセスできるようになる。
 
 Postmanならスクリプトを組んでおくと再設定の面倒がなくなる。
+
+```
+var jsonData = JSON.parse(responseBody);
+pm.collectionVariables.set("accessToken", jsonData.access_token);
+pm.collectionVariables.set("refreshToken", jsonData.refresh_token);
+```
