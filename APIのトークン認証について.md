@@ -166,5 +166,33 @@ parameter:
 
 実行するAPIが"auth:api"内に定義されていること。（）
 
-Postmanでは以下のように設定をする。
+Postmanでは以下のようにアクセストークンを設定をする。
 
+```
+Authorization
+Type: OAuth 2.0
+Access Token: (先ほどのレスポンスにある"access_token"と同値)
+Header Prefix: Bearer
+```
+これでレスポンスが返ってくればOK!
+
+### リフレッシュトークンを行う
+
+先ほどトークン発行したURLと同じで、パラメータを変えることでトークンのリフレッシュを行える。
+
+```
+url: http://localhost/oauth/token
+method: POST
+parameter:
+{
+    "grant_type":"refresh_token",
+    "client_id":"2",
+    "client_secret":"yyyyyyyyyy",
+    "scope":"*"
+    "refresh_token":(トークン発行APIのレスポンスに含まれる"refresh_token")
+}
+```
+
+実行後は前のアクセストークンは使えなくなり、レスポンスの新しいトークンでアクセスできるようになる。
+
+Postmanならスクリプトを組んでおくと再設定の面倒がなくなる。
