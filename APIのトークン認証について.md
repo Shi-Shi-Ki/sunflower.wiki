@@ -128,8 +128,9 @@ oauth_clients
 
 ```
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'tester', 'tester01@tester.com', '2020-05-24 16:40:23', '$2y$10$XOpROv3mvrPYgS5erPjzW.tuhHtJk4BG1Tw6S.NxfkUgFo2u6PH76', 'dummytoken', '2020-05-24 16:40:23', '2020-05-24 16:40:23'),
-(2, 'dummyuser', 'user2@test.com', '2020-11-02 07:01:04', '$2y$10$XOpROv3mvrPYgS5erPjzW.tuhHtJk4BG1Tw6S.NxfkUgFo2u6PH76', 'testtoken', '2020-11-02 07:01:04', '2020-11-02 07:01:04');
+(1, 'tester', 'tester01@tester.com', NOW(), '$2y$10$XOpROv3mvrPYgS5erPjzW.tuhHtJk4BG1Tw6S.NxfkUgFo2u6PH76', NULL, NOW(), NOW()),
+(2, 'dummyuser', 'user2@test.com', NOW(), '$2y$10$XOpROv3mvrPYgS5erPjzW.tuhHtJk4BG1Tw6S.NxfkUgFo2u6PH76', NULL, NOW(), NOW())
+;
 ```
 
 "oauth"APIはインストール時に追加されるもので、トークン発行などはそこから行う。
@@ -201,4 +202,28 @@ Postmanならスクリプトを組んでおくと再設定の面倒がなくな�
 var jsonData = JSON.parse(responseBody);
 pm.collectionVariables.set("accessToken", jsonData.access_token);
 pm.collectionVariables.set("refreshToken", jsonData.refresh_token);
+```
+
+### ユーザの追加について
+
+シークレットキーは共通なので、usersテーブルにレコードを追加してリクエストを投げればOK
+
+```
+INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
+(3, 'tester3', 'user3@test.com', NOW(), '$2y$10$XOpROv3mvrPYgS5erPjzW.tuhHtJk4BG1Tw6S.NxfkUgFo2u6PH76', null, NOW(), NOW())
+;
+```
+
+```
+url: http://localhost/oauth/token
+method: POST
+parameter:
+{
+    "grant_type":"password",
+    "client_id":"2",
+    "client_secret":"yyyyyyyyyy",
+    "username":"user3@test.com",
+    "password":"testtest",
+    "scope":"*"
+}
 ```
