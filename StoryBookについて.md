@@ -5,7 +5,11 @@
 Read more about it in the migration guide: https://github.com/storybookjs/storybook/blob/master/MIGRATION.md#to-mainjs-configuration
 ```
 
-7.0からは"main.js"に統一された模様。
+5.3からは"config"と"presets"は"main.js"に統一されて非推奨になった模様。
+
+7.0には完全に削除されるらしい。
+
+[本家のコメント](https://medium.com/storybookjs/declarative-storybook-configuration-49912f77b78)
 
 ### SCSSについて
 
