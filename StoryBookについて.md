@@ -10,7 +10,8 @@ Read more about it in the migration guide: https://github.com/storybookjs/storyb
 ### SCSSについて
 
 SCSSを使うには設定を追加する必要がある
-https://storybook.js.org/docs/react/configure/webpack#extending-storybooks-webpack-config
+
+[本家の手順](https://storybook.js.org/docs/react/configure/webpack#extending-storybooks-webpack-config)
 
 ```
 const path = require('path'); // これも忘れずに追加すること!
