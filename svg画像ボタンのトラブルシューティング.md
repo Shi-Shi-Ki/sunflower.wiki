@@ -1,3 +1,5 @@
+## ボタンラベルを中央揃えするには...
+
 svgで画像ボタンを作成した際、ボタン内のラベルが微妙に中央からずれている現象が起こった。  
 当ページはそれを解消する方法について記載する。
 
@@ -50,3 +52,6 @@ chormeのデバッグモードでAとBの範囲を見ると、Aの方が大き�
 ```
 
 追加後はAとBのギャップがなくなり、ボタンラベルも綺麗に中央にくるようになる。
+
+(参考資料)  
+[How to get rid of extra space below svg in div element (by.stackoverflow)](https://stackoverflow.com/questions/24626908/how-to-get-rid-of-extra-space-below-svg-in-div-element)
