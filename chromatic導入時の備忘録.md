@@ -21,6 +21,8 @@ $ npx chromatic --project-token=xxxxxxxxxx
 #### 参考資料
 [Chromatic公式ページ](https://www.chromatic.com/)
 
+[StoryBookの公式チュートリアル（日本語訳）](https://www.learnstorybook.com/intro-to-storybook/react/ja/deploy/)
+
 [綺麗なReactコンポーネント設計でモノリシックなコンポーネントを爆殺する by.Qiita](https://qiita.com/teradonburi/items/6828635d2e70dba6637d#visual-regression-test%E8%A1%A8%E7%A4%BA%E5%9B%9E%E5%B8%B0%E3%83%86%E3%82%B9%E3%83%88)
 
 ## 修正後の再デプロイについて
