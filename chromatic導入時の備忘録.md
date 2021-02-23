@@ -23,6 +23,26 @@ $ npx chromatic --project-token=xxxxxxxxxx
 
 [綺麗なReactコンポーネント設計でモノリシックなコンポーネントを爆殺する by.Qiita](https://qiita.com/teradonburi/items/6828635d2e70dba6637d#visual-regression-test%E8%A1%A8%E7%A4%BA%E5%9B%9E%E5%B8%B0%E3%83%86%E3%82%B9%E3%83%88)
 
+## 修正後の再デプロイについて
+
+修正したら以下のコマンドを実行すれば反映される。
+
+```
+$ npx chromatic --project-token=xxxxxxxxxx
+
+Chromatic CLI v5.6.3
+https://www.chromatic.com/docs/cli
+...
+✔ Build 5 passed!
+No visual changes were found in this build.
+ℹ View build details at https://www.chromatic.com/build?appId=xxxxxxxxxx&number=1
+```
+
+build後の確認は、コンソール上に出力されたURLにアクセスすれば良い。
+```
+https://www.chromatic.com/build?appId=xxxxxxxxxx&number=1
+```
+
 ## サーバデプロイ時にnodeエラーが発生した場合
 
 ```
