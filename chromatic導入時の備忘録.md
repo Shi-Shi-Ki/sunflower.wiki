@@ -1,4 +1,29 @@
-### project反映時にnodeエラーが発生した場合
+## install手順
+
+（背景的なこと）  
+そもそもこれを導入した理由はPCのスペック的な問題なのが大きい。  
+ローカルでいくつもdockerコンテナを動かしていると動作が不安定になるので、少しでもそのリスクを下げたいと思った。  
+OSSなら無料っぽいので使わない手はない！  
+
+公式ページにアクセスして、githubアカウントで登録を行う。  
+すると以下の2つコマンドを順番に実行する旨のメッセージが表示される。
+
+1: chromaticの関連パッケージをインストール
+```
+$ npm install --save-dev chromatic
+```
+
+2: サーバにデプロイする（トークンはアカウント発行後のチュートリアルで表示される）
+```
+$ npx chromatic --project-token=xxxxxxxxxx
+```
+
+#### 参考資料
+[Chromatic公式ページ](https://www.chromatic.com/)
+
+[綺麗なReactコンポーネント設計でモノリシックなコンポーネントを爆殺する by.Qiita](https://qiita.com/teradonburi/items/6828635d2e70dba6637d#visual-regression-test%E8%A1%A8%E7%A4%BA%E5%9B%9E%E5%B8%B0%E3%83%86%E3%82%B9%E3%83%88)
+
+## サーバデプロイ時にnodeエラーが発生した場合
 
 ```
 $ npx chromatic --project-token=xxxxxxxxxx
